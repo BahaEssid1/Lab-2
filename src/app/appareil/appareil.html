@@ -1,0 +1,15 @@
+<li class="list-group-item mb-2 d-flex justify-content-between align-items-center">
+
+  <!-- Device Name Input -->
+  <input type="text" [(ngModel)]="appareilName" class="form-control me-2" style="max-width: 200px;" />
+
+  <!-- Status Box -->
+  <span class="px-2 py-1 rounded fw-bold text-dark"
+        [ngStyle]="{'background-color': appareilStatus ? '#d4edda' : '#f8d7da'}">
+    {{ getStatus() }}
+  </span>
+
+  <!-- Button -->
+  <button class="btn btn-success btn-sm ms-2" (click)="toggleStatus()">Allumer</button>
+
+</li>

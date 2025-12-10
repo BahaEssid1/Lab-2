@@ -1,0 +1,7 @@
+<h2>Liste des appareils</h2>
+<ul>
+  <li *ngFor="let appareil of appareils; let i = index">
+    {{ appareil.name }} - {{ appareil.status }}
+    <button [routerLink]="['/appareils', i]">Détail</button>
+  </li>
+</ul>

@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" routerLink="/home">Gestion des Appareils</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/appareils" routerLinkActive="active">Appareils</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main content -->
+<div class="container mt-4">
+
+  <!-- Control buttons -->
+  <div class="text-center mb-4">
+    <button class="btn btn-success me-2"
+            [disabled]="allumeToutDisabled"
+            (click)="allumerTout()">
+      Allumer tout
+    </button>
+
+    <button class="btn btn-danger"
+            (click)="eteindreTout()">
+      Éteindre tout
+    </button>
+  </div>
+
+  <!-- Appareils list -->
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let app of appareilList; let i = index">
+      <!-- Bootstrap Card -->
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title mb-3">{{ app.name }}</h5>
+
+          <p class="card-text">
+            <span class="badge px-3 py-2"
+                  [ngClass]="{
+                    'bg-success': app.status,
+                    'bg-danger': !app.status
+                  }">
+              {{ app.status ? 'Allumé' : 'Éteint' }}
+            </span>
+          </p>
+
+          <div class="d-flex justify-content-center">
+            <button class="btn btn-outline-success btn-sm me-2"
+                    (click)="onSwitchOneOn(i)">
+              Allumer
+            </button>
+            <button class="btn btn-outline-danger btn-sm"
+                    (click)="onSwitchOneOff(i)">
+              Éteindre
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
