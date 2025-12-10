@@ -1,3 +1,10 @@
+
+
+<img width="1917" height="920" alt="1" src="https://github.com/user-attachments/assets/c1453675-b717-4d87-be6f-de550042f68e" />
+
+<img width="1912" height="797" alt="2" src="https://github.com/user-attachments/assets/4253ad14-6549-4e88-97af-f8d9e10541b9" />
+
+
 # Devices
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
